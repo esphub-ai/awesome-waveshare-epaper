@@ -1,0 +1,9 @@
+{
+  "id": "ba94f888-c59d-428f-9e81-e9447b390f06",
+  "name": "ESP32-S3-ePaper-1.54G RGB Blink",
+  "description": "Blink the onboard APA102 on data GPIO38 and clock GPIO39.",
+  "boards": [
+    "waveshare/esp32-s3-epaper-1-54g"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-1.54G/blob/55eb1278f482c0cfd1e0cba5611a4132022eea48/Example/Arduino_3.2.0/examples/08_E_paper_test/08_E_paper_test.ino"
+}
