@@ -5,6 +5,7 @@
 extern "C" void app_main(void)
 {
     ESP_ERROR_CHECK(eh_agent_start());
+    ESP_ERROR_CHECK(eh_manage_wifi());
     example_epaper_begin();
     EPD_13IN3E_Init();
     EPD_13IN3E_Show6Block();
