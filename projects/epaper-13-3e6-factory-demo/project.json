@@ -8,5 +8,17 @@
   "tags": [
     "factory"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-13.3E6/tree/f8e9456bd1ca520f638786142fc17a74154f4e05/example/ESP-IDF-5.5.1/06_xiaozhi-esp32"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-13.3E6/tree/f8e9456bd1ca520f638786142fc17a74154f4e05/example/ESP-IDF-5.5.1/06_xiaozhi-esp32",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/basic-slideshow.png"
+    },
+    {
+      "file": "images/network-photo.png"
+    }
+  ]
 }
