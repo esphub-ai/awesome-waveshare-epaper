@@ -1,0 +1,140 @@
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/main.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/main.cc
+@@ -438 +438 @@
+-extern "C" void app_main(void)
++extern "C" void waveshare_factory_main(void)
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_network/page_network.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_network/page_network.cc
+@@ -249,5 +249 @@
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
++    const esp_err_t ret = nvs_flash_init();
+@@ -390,5 +386 @@
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
++    const esp_err_t ret = nvs_flash_init();
+@@ -526,5 +518 @@
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
++    const esp_err_t ret = nvs_flash_init();
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_fiction/page_fiction.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_fiction/page_fiction.cc
+@@ -1083,5 +1083 @@
+-    esp_err_t err = nvs_flash_init();
+-    if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        err = nvs_flash_init();
+-    }
++    const esp_err_t err = nvs_flash_init();
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/components/esp-wifi-connect/CMakeLists.txt
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/components/esp-wifi-connect/CMakeLists.txt
+@@ -11,0 +12 @@
++    PRIV_REQUIRES eh_agent
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/components/esp-wifi-connect/wifi_configuration_ap.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/components/esp-wifi-connect/wifi_configuration_ap.cc
+@@ -14,0 +15 @@
++#include "eh_agent.h"
+@@ -681,0 +683,4 @@
++    esp_err_t error = eh_wifi_add(ssid.c_str(), password.c_str(), false);
++    if (error != ESP_OK) {
++        ESP_LOGW(TAG, "Could not sync network to EspHub: %s", esp_err_to_name(error));
++    }
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_weather/page_weather.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_weather/page_weather.cc
+@@ -86 +86 @@
+-      .partition_label = NULL,
++      .partition_label = "storage",
+@@ -104 +104 @@
+-    ret = esp_spiffs_info(NULL, &total, &used);
++    ret = esp_spiffs_info("storage", &total, &used);
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/components/epaper_lib/Fonts/font.c
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/components/epaper_lib/Fonts/font.c
+@@ -12,0 +13,21 @@
++#include "esp_partition.h"
++#include "font-partition.h"
++
++static const uint8_t *font_partition;
++
++static const uint8_t *mapped_font(size_t offset)
++{
++    if (!font_partition) {
++        const esp_partition_t *partition = esp_partition_find_first(
++            ESP_PARTITION_TYPE_DATA, 0x40, "fonts");
++        const void *mapped = NULL;
++        esp_partition_mmap_handle_t handle;
++        if (!partition || esp_partition_mmap(partition, 0, WAVESHARE_FONT_IMAGE_SIZE,
++                ESP_PARTITION_MMAP_DATA, &mapped, &handle) != ESP_OK) {
++            return NULL;
++        }
++        // Keep the read-only font mapping for the lifetime of the firmware.
++        font_partition = mapped;
++    }
++    return font_partition + offset;
++}
+@@ -275,2 +296,2 @@
+-            start = font24EN_fon_start;
+-            end = font24EN_fon_end;
++            start = mapped_font(font24EN_offset);
++            end = start ? start + font24EN_size : NULL;
+@@ -316,2 +337,2 @@
+-                start = font24CH_utf_fon_start;
+-                end = font24CH_utf_fon_end;
++                start = mapped_font(font24CH_utf_offset);
++                end = start ? start + font24CH_utf_size : NULL;
+@@ -354,2 +375,2 @@
+-                start = font24CH_gbk_fon_start;
+-                end = font24CH_gbk_fon_end;
++                start = mapped_font(font24CH_gbk_offset);
++                end = start ? start + font24CH_gbk_size : NULL;
+@@ -396,2 +417,2 @@
+-                start = font24CH_ASICC_utf_fon_start;
+-                end = font24CH_ASICC_utf_fon_end;
++                start = mapped_font(font24CH_ASICC_utf_offset);
++                end = start ? start + font24CH_ASICC_utf_size : NULL;
+@@ -434,2 +455,2 @@
+-                start = font24CH_ASICC_gbk_fon_start;
+-                end = font24CH_ASICC_gbk_fon_end;
++                start = mapped_font(font24CH_ASICC_gbk_offset);
++                end = start ? start + font24CH_ASICC_gbk_size : NULL;
+@@ -689,2 +710,2 @@
+-        start = font24EN_fon_start;
+-        end   = font24EN_fon_end;
++        start = mapped_font(font24EN_offset);
++        end = start ? start + font24EN_size : NULL;
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/components/epaper_lib/CMakeLists.txt
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/components/epaper_lib/CMakeLists.txt
+@@ -16,0 +17 @@
++        esp_partition
+@@ -37,5 +37,0 @@
+-        "Fonts/Font24/font24EN.FON"
+-        "Fonts/Font24/GBK_font24CH.FON"
+-        "Fonts/Font24/GBK_font24CH_ASICC.FON"
+-        "Fonts/Font24/UTF_font24CH.FON"
+-        "Fonts/Font24/UTF_font24CH_ASICC.FON"
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/main.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/main.cc
+@@ -389 +389 @@
+-                ESP_LOGI("home", "entry page: %s", home_page[home_selection]);
++                ESP_LOGW("home", "Unsupported menu selection: %d", home_selection);
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_audio/page_audio.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_audio/page_audio.cc
+@@ -85,3 +85,3 @@
+-static esp_err_t bsp_i2s_write(void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms)
+-{
+-    return i2s_channel_write(tx_handle, (char *)audio_buffer, len, bytes_written, timeout_ms);
++static esp_err_t bsp_i2s_write(const void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms)
++{
++    return i2s_channel_write(tx_handle, audio_buffer, len, bytes_written, timeout_ms);
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/CMakeLists.txt
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/CMakeLists.txt
+@@ -23,0 +24 @@
++        eh_agent

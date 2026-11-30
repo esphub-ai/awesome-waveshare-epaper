@@ -1,0 +1,35 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index cad3f4f..447ad42 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -9,6 +9,7 @@ idf_component_register(
+     EMBED_TXTFILES
+         "assets/wifi_configuration.html"
+         "assets/wifi_configuration_done.html"
++    PRIV_REQUIRES eh_agent
+     REQUIRES
+     	"esp_timer"
+         "esp_http_server"
+diff --git a/wifi_configuration_ap.cc b/wifi_configuration_ap.cc
+index 37eaafb..5c2c24e 100644
+--- a/wifi_configuration_ap.cc
++++ b/wifi_configuration_ap.cc
+@@ -15,6 +15,7 @@
+ #include <cJSON.h>
+ #include <esp_smartconfig.h>
+ #include "ssid_manager.h"
++#include "eh_agent.h"
+
+ #define TAG "WifiConfigurationAp"
+
+@@ -711,6 +712,10 @@ void WifiConfigurationAp::Save(const std::string &ssid, const std::string &passw
+ {
+     ESP_LOGI(TAG, "Save SSID %s %d", ssid.c_str(), ssid.length());
+     SsidManager::GetInstance().AddSsid(ssid, password);
++    esp_err_t err = eh_wifi_add(ssid.c_str(), password.c_str(), false);
++    if (err != ESP_OK) {
++        ESP_LOGW(TAG, "Could not sync network to EspHub: %s", esp_err_to_name(err));
++    }
+ }
+
+ void WifiConfigurationAp::WifiEventHandler(void* arg, esp_event_base_t event_base, int32_t event_id, void* event_data)
