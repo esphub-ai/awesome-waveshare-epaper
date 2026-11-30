@@ -124,3 +124,7 @@
 +    if (!assets->checksum_valid()) {
 +        ESP_LOGE(TAG, "Invalid local XiaoZhi assets");
 +        return;
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/components/epaper_src/GUI_BMPfile.c
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/components/epaper_src/GUI_BMPfile.c
+@@ -456,0 +457 @@
++    heap_caps_free(Image);
