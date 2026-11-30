@@ -1,0 +1,24 @@
+{
+  "id": "d527e3e8-07d8-49f2-aa54-22d253695340",
+  "name": "Waveshare 1.54″ V2 ePaper Factory Demo",
+  "description": "Waveshare’s native ePaper factory test for touch, RTC, temperature, battery, microSD and audio.",
+  "boards": [
+    "waveshare/esp32-s3-epaper-1-54-v2"
+  ],
+  "tags": [
+    "factory"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-1.54/tree/2f287c01d763e44b4307c48af95044acee5c891e/02_Example/ESP-IDF/V2/11_FactoryProgram",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/audio.png"
+    },
+    {
+      "file": "images/touch.png"
+    }
+  ]
+}
