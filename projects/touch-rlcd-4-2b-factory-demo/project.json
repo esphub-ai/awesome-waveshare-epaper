@@ -1,0 +1,27 @@
+{
+  "id": "d7229eae-c1ac-4db2-964d-a2bbd9d32f6f",
+  "name": "ESP32-S3-Touch-RLCD-4.2B Factory Demo",
+  "description": "Official Waveshare touch RLCD factory firmware with a monochrome desktop, drawing, games, weather, photos, sensor readings, settings, music, Xiaozhi voice, and button, display and microphone tests.",
+  "boards": [
+    "waveshare/esp32-s3-touch-rlcd-4-2b"
+  ],
+  "tags": [
+    "factory"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-RLCD-4.2B/tree/5bcf7dbb50d2325e35572bc71cc2e05e6cf13e0d/examples/factory",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/drawing.png"
+    },
+    {
+      "file": "images/wifi-scan.png"
+    },
+    {
+      "file": "images/network-setup.png"
+    }
+  ]
+}
