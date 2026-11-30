@@ -120,3 +120,21 @@
 -        "Fonts/Font24/GBK_font24CH_ASICC.FON"
 -        "Fonts/Font24/UTF_font24CH.FON"
 -        "Fonts/Font24/UTF_font24CH_ASICC.FON"
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/main.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/main.cc
+@@ -389 +389 @@
+-                ESP_LOGI("home", "entry page: %s", home_page[home_selection]);
++                ESP_LOGW("home", "Unsupported menu selection: %d", home_selection);
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_audio/page_audio.cc
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/page_audio/page_audio.cc
+@@ -85,3 +85,3 @@
+-static esp_err_t bsp_i2s_write(void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms)
+-{
+-    return i2s_channel_write(tx_handle, (char *)audio_buffer, len, bytes_written, timeout_ms);
++static esp_err_t bsp_i2s_write(const void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms)
++{
++    return i2s_channel_write(tx_handle, audio_buffer, len, bytes_written, timeout_ms);
+--- a/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/CMakeLists.txt
++++ b/examples/esp-idf/08_ESP32-S3_e-Paper-3.97/main/CMakeLists.txt
+@@ -23,0 +24 @@
++        eh_agent

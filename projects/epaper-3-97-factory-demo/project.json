@@ -8,5 +8,17 @@
   "tags": [
     "factory"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-3.97/tree/b7275c245e490c8534782af95d8943ebc240c7c2/examples/esp-idf/08_ESP32-S3_e-Paper-3.97"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-3.97/tree/b7275c245e490c8534782af95d8943ebc240c7c2/examples/esp-idf/08_ESP32-S3_e-Paper-3.97",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/navigation.png"
+    },
+    {
+      "file": "images/browser.png"
+    }
+  ]
 }
