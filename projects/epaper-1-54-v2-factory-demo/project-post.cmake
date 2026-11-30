@@ -1,0 +1,6 @@
+idf_component_get_property(main_library main COMPONENT_LIB)
+target_sources(${main_library} PRIVATE "${factory_dir}/main/main.cpp")
+foreach(component app port_bsp lvgl)
+    idf_component_get_property(factory_library ${component} COMPONENT_LIB)
+    target_link_libraries(${main_library} PRIVATE ${factory_library})
+endforeach()

@@ -1,0 +1,5 @@
+--- a/02_Example/ESP-IDF/V2/11_FactoryProgram/main/main.cpp
++++ b/02_Example/ESP-IDF/V2/11_FactoryProgram/main/main.cpp
+@@ -28 +28 @@
+-extern "C" void app_main(void) {
++extern "C" void waveshare_factory_main(void) {
