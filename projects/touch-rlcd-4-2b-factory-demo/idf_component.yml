@@ -1,0 +1,4 @@
+dependencies:
+  ws_touch_rlcd_factory:
+    path: "${EH_PROJECT_DIR}/ws_touch_rlcd_factory"
+  lvgl/lvgl: "9.5.0"

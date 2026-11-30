@@ -19,6 +19,7 @@ EspHub projects and firmware examples for the **Waveshare ESP32-S3 e-Paper and R
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
 | `blink` | ESP32-S3-PhotoPainter Blink | `waveshare/esp32-s3-photopainter` | `2f98e9be-5e72-4c82-bb1f-e6e97f670822` |
+| `touch-rlcd-4-2b-factory-demo` | ESP32-S3-Touch-RLCD-4.2B Factory Demo | `waveshare/esp32-s3-touch-rlcd-4-2b` | `d7229eae-c1ac-4db2-964d-a2bbd9d32f6f` |
 
 ## Local Validation & Build
 
