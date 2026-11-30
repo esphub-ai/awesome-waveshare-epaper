@@ -54,6 +54,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "blink",
     "epaper-1-54-v2-factory-demo",
     "rlcd-4-2-factory-demo",
+    "touch-rlcd-4-2b-factory-demo",
   ];
   assert.equal(projects.length, expectedSlugs.length);
   const slugs = projects.map((p) => p.slug);
@@ -69,7 +70,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 3);
+  assert.equal(totalTargets, 4);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {

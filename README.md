@@ -21,6 +21,7 @@ EspHub projects and firmware examples for the **Waveshare ESP32-S3 e-Paper and R
 | `blink` | ESP32-S3-PhotoPainter Blink | `waveshare/esp32-s3-photopainter` | `2f98e9be-5e72-4c82-bb1f-e6e97f670822` |
 | `rlcd-4-2-factory-demo` | ESP32-S3-RLCD-4.2 Factory Demo | `waveshare/esp32-s3-rlcd-4-2` | `a1eeadb3-9346-4250-b578-2c135d6c43ac` |
 | `epaper-1-54-v2-factory-demo` | Waveshare 1.54″ V2 ePaper Factory Demo | `waveshare/esp32-s3-epaper-1-54-v2` | `d527e3e8-07d8-49f2-aa54-22d253695340` |
+| `touch-rlcd-4-2b-factory-demo` | ESP32-S3-Touch-RLCD-4.2B Factory Demo | `waveshare/esp32-s3-touch-rlcd-4-2b` | `d7229eae-c1ac-4db2-964d-a2bbd9d32f6f` |
 
 ## Local Validation & Build
 
