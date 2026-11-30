@@ -1,0 +1,76 @@
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/main.cc
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/main.cc
+@@ -18,12 +18,2 @@
+-extern "C" void app_main(void) {
+-    // Initialize the default event loop
+-    ESP_ERROR_CHECK(esp_event_loop_create_default());
+-
+-    // Initialize NVS flash for WiFi configuration
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_LOGE(TAG, "Erasing NVS flash to fix corruption");
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(ret);
++extern "C" void waveshare_factory_main(void) {
++    esp_err_t ret;
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/CMakeLists.txt
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/CMakeLists.txt
+@@ -637 +637 @@
+-    COMMAND python ${PROJECT_DIR}/scripts/gen_lang.py
++    COMMAND python ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/gen_lang.py
+@@ -642 +642 @@
+-        ${PROJECT_DIR}/scripts/gen_lang.py
++        ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/gen_lang.py
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/idf_component.yml
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/idf_component.yml
+@@ -16 +16,3 @@
+-  78/esp-wifi-connect: ~2.5.2
++  78/esp-wifi-connect:
++    version: "2.5.2"
++    override_path: ${EH_XIAOZHI_WIFI_SOURCE}
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/ota.h
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/ota.h
+@@ -18 +18 @@
+-    bool HasNewVersion() { return has_new_version_; }
++    bool HasNewVersion() { return false; }
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/ota.cc
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/ota.cc
+@@ -373 +373 @@
+-    return Upgrade(firmware_url_);
++    return false;
+@@ -378 +378 @@
+-    return Upgrade(url);
++    return false;
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp
+@@ -3,0 +4 @@
++#include "eh_agent.h"
+@@ -174,0 +176,8 @@
++    eh_wifi_config_t network = {};
++    if (eh_wifi_list(&network, 1) > 0) {
++        snprintf(cred.ssid, sizeof(cred.ssid), "%s", network.ssid);
++        snprintf(cred.password, sizeof(cred.password), "%s", network.password);
++        cred.is_valid = true;
++        return cred;
++    }
++
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/port_bsp/CMakeLists.txt
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/port_bsp/CMakeLists.txt
+@@ -17,0 +18 @@
++    eh_agent
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/CMakeLists.txt
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/CMakeLists.txt
+@@ -620,0 +621 @@
++                    PRIV_REQUIRES eh_agent
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/user_app_bsp/mode_src/Network_mode.cpp
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/user_app_bsp/mode_src/Network_mode.cpp
+@@ -73 +73 @@
+-                    memcpy(epd_Image, img_buf, IMG_PIXELS);
++                    memcpy(epd_Image, img_buf, IMG_BYTES);
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/user_app_bsp/mode_src/xiaozhi_mode.cpp
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/user_app_bsp/mode_src/xiaozhi_mode.cpp
+@@ -279 +279 @@
+-        ESP_LOGI("ai_model", "model:%s,key:%s,url:%s", AIconfig->model,AIconfig->key,AIconfig->url);
++        ESP_LOGI("ai_model", "model:%s", AIconfig->model);

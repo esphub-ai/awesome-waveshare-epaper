@@ -53,6 +53,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
   const expectedSlugs = [
     "blink",
     "epaper-1-54-v2-factory-demo",
+    "epaper-13-3e6-factory-demo",
     "epaper-3-97-factory-demo",
     "rlcd-4-2-factory-demo",
   ];
@@ -70,7 +71,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 4);
+  assert.equal(totalTargets, 5);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
