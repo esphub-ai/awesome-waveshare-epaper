@@ -4,13 +4,13 @@ index 363044e..ede12d6 100644
 +++ b/01_Example/xiaozhi-esp32/components/app_bsp/server_app.cpp
 @@ -260,8 +260,8 @@ uint8_t ServerPort_NetworkSTAInit(wifi_credential_t creden) {
      esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &sta_wifi_event_callback, NULL, &Instance_WIFI_IP);
-
+     
      wifi_config_t wifi_config = {};
 -    strcpy((char *) wifi_config.sta.ssid, creden.ssid);
 -    strcpy((char *) wifi_config.sta.password, creden.password);
 +    memcpy(wifi_config.sta.ssid, creden.ssid, sizeof(wifi_config.sta.ssid));
 +    memcpy(wifi_config.sta.password, creden.password, sizeof(wifi_config.sta.password));
-
+     
      ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
      ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
 diff --git a/01_Example/xiaozhi-esp32/components/port_bsp/CMakeLists.txt b/01_Example/xiaozhi-esp32/components/port_bsp/CMakeLists.txt
@@ -21,12 +21,12 @@ index d642181..2e5e632 100644
      "./src/fonts/font22CN.c"
      "./src/fonts/font24.c"
      "traverse_nvs.cpp"
--    PRIV_REQUIRES
+-    PRIV_REQUIRES 
 +    PRIV_REQUIRES
 +    eh_agent
      nvs_flash
      esp_timer
-     codec_board
+     codec_board 
 diff --git a/01_Example/xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp b/01_Example/xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp
 index d55288e..2caf6a8 100644
 --- a/01_Example/xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp
@@ -168,17 +168,17 @@ index 5b12e43..d3091a9 100644
 -        [this](const PropertyList& properties) -> ReturnValue {
 -            auto url = properties["url"].value<std::string>();
 -            ESP_LOGI(TAG, "User requested firmware upgrade from URL: %s", url.c_str());
--
+-            
 -            auto& app = Application::GetInstance();
 -            app.Schedule([url, &app]() {
 -                auto ota = std::make_unique<Ota>();
--
+-                
 -                bool success = app.UpgradeFirmware(*ota, url);
 -                if (!success) {
 -                    ESP_LOGE(TAG, "Firmware upgrade failed");
 -                }
 -            });
--
+-            
 -            return true;
 -        });
 -
