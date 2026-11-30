@@ -1,0 +1,116 @@
+--- a/examples/factory/main/main.cpp
++++ b/examples/factory/main/main.cpp
+@@ -9,7 +9,6 @@
+ 
+ #include "bsp/esp-bsp.h"
+ #include "esp_log.h"
+-#include "nvs_flash.h"
+ #include "esp_brookesia.hpp"
+ #include "DrawingBoard.hpp"
+ #include "Games.hpp"
+@@ -40,14 +39,7 @@
+ extern "C" void app_main(void)
+ {
+     // 1. Initialize core services and make NVS available to apps.
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(ret);
+-
+-    ret = bsp_audio_volume_init();
++    esp_err_t ret = bsp_audio_volume_init();
+     if (ret != ESP_OK) ESP_LOGW(TAG, "Load volume failed; using default: %s", esp_err_to_name(ret));
+ 
+     ret = bsp_user_button_init();
+--- a/examples/factory/components/network_service/wifi_manager.c
++++ b/examples/factory/components/network_service/wifi_manager.c
+@@ -4,6 +4,7 @@
+ #include "wifi_credentials.h"
+ #include "portal_dns.h"
+ #include "cJSON.h"
++#include "eh_agent.h"
+ #include "esp_event.h"
+ #include "esp_http_server.h"
+ #include "esp_log.h"
+@@ -167,6 +168,25 @@
+     return true;
+ }
+ 
++/* This firmware stores one verified network. Seed that slot from EspHub
++ * when it is empty, leaving user-provisioned network preferences intact. */
++static bool import_credentials(wifi_credentials_t *out)
++{
++    eh_wifi_config_t saved[1]={0};
++    if (eh_wifi_list(saved,1)<1) return false;
++    wifi_credentials_t candidate={0};
++    memcpy(candidate.ssid,saved[0].ssid,sizeof(candidate.ssid));
++    memcpy(candidate.password,saved[0].password,sizeof(candidate.password));
++    explicit_bzero(saved,sizeof(saved));
++    if (!wifi_credentials_valid(&candidate)) {
++        explicit_bzero(&candidate,sizeof(candidate));
++        return false;
++    }
++    *out=candidate;
++    explicit_bzero(&candidate,sizeof(candidate));
++    return save_credentials(out);
++}
++
+ static void network_event(void *arg, esp_event_base_t base, int32_t id, void *data)
+ {
+     (void)arg;
+@@ -343,7 +363,7 @@
+ static esp_err_t initialize_radio(void)
+ {
+     esp_err_t result=esp_netif_init();
+-    if (result!=ESP_OK) return result;
++    if (result!=ESP_OK && result!=ESP_ERR_INVALID_STATE) return result;
+     result=esp_event_loop_create_default();
+     if (result!=ESP_OK && result!=ESP_ERR_INVALID_STATE) return result;
+     if (!esp_netif_create_default_wifi_sta()) return ESP_ERR_NO_MEM;
+@@ -449,7 +469,7 @@
+     }
+     view.ready=true;
+     wifi_credentials_t credentials={.ssid=WIFI_DEFAULT_STA_SSID,.password=WIFI_DEFAULT_STA_PASSWORD};
+-    view.credentials_saved=load_credentials(&credentials);
++    view.credentials_saved=load_credentials(&credentials) || import_credentials(&credentials);
+     bool need_save=false, scan_active=false;
+     uint32_t credential_session=0;
+     int64_t scan_deadline=0;
+@@ -570,6 +590,9 @@
+                 bool save_failed=false;
+                 if (need_save) {
+                     view.credentials_saved=save_credentials(&credentials);
++                    if (eh_wifi_add(credentials.ssid,credentials.password,false)!=ESP_OK) {
++                        ESP_LOGW(TAG,"EspHub Wi-Fi credential sync failed");
++                    }
+                     save_failed=!view.credentials_saved;
+                     need_save=false;
+                     view.provisioning_success=credential_session==worker_session;
+--- a/examples/factory/components/network_service/CMakeLists.txt
++++ b/examples/factory/components/network_service/CMakeLists.txt
+@@ -2,5 +2,6 @@
+     SRCS "wifi_manager.c" "wifi_credentials.c" "portal_dns.c"
+     INCLUDE_DIRS "."
+     REQUIRES esp_wifi esp_event esp_netif nvs_flash esp_http_server esp_timer lwip
++    PRIV_REQUIRES eh_agent
+     EMBED_FILES "root.html"
+ )
+--- a/examples/factory/components/brookesia_core/services/storage_nvs/esp_brookesia_service_storage_nvs.cpp
++++ b/examples/factory/components/brookesia_core/services/storage_nvs/esp_brookesia_service_storage_nvs.cpp
+@@ -59,13 +59,7 @@
+             ESP_UTILS_LOG_TRACE_GUARD_WITH_THIS();
+ 
+             // Initialize NVS flash
+-            esp_err_t ret = nvs_flash_init();
+-            if ((ret == ESP_ERR_NVS_NO_FREE_PAGES) || (ret == ESP_ERR_NVS_NEW_VERSION_FOUND)) {
+-                ESP_UTILS_CHECK_FALSE_RETURN(nvs_flash_erase() == ESP_OK, false, "Erase NVS flash failed");
+-                ESP_UTILS_CHECK_FALSE_RETURN(nvs_flash_init() == ESP_OK, false, "Init NVS flash failed");
+-            } else {
+-                ESP_UTILS_CHECK_ERROR_RETURN(ret, false, "Initialize NVS flash failed");
+-            }
++            ESP_UTILS_CHECK_ERROR_RETURN(nvs_flash_init(), false, "Initialize NVS flash failed");
+ 
+             // Create NVS namespace if not exists
+             {
