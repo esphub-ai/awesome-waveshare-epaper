@@ -3,3 +3,8 @@
 @@ -28 +28 @@
 -extern "C" void app_main(void) {
 +extern "C" void waveshare_factory_main(void) {
+--- a/02_Example/ESP-IDF/V2/11_FactoryProgram/components/port_bsp/idf_component.yml
++++ b/02_Example/ESP-IDF/V2/11_FactoryProgram/components/port_bsp/idf_component.yml
+@@ -5 +5 @@
+-  lvgl/lvgl: ^9.3.0
++  lvgl/lvgl: "==9.3.0"
