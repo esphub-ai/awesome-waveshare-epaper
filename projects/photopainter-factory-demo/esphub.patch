@@ -1,0 +1,187 @@
+diff --git a/01_Example/xiaozhi-esp32/components/app_bsp/server_app.cpp b/01_Example/xiaozhi-esp32/components/app_bsp/server_app.cpp
+index 363044e..ede12d6 100644
+--- a/01_Example/xiaozhi-esp32/components/app_bsp/server_app.cpp
++++ b/01_Example/xiaozhi-esp32/components/app_bsp/server_app.cpp
+@@ -260,8 +260,8 @@ uint8_t ServerPort_NetworkSTAInit(wifi_credential_t creden) {
+     esp_event_handler_instance_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &sta_wifi_event_callback, NULL, &Instance_WIFI_IP);
+
+     wifi_config_t wifi_config = {};
+-    strcpy((char *) wifi_config.sta.ssid, creden.ssid);
+-    strcpy((char *) wifi_config.sta.password, creden.password);
++    memcpy(wifi_config.sta.ssid, creden.ssid, sizeof(wifi_config.sta.ssid));
++    memcpy(wifi_config.sta.password, creden.password, sizeof(wifi_config.sta.password));
+
+     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config));
+diff --git a/01_Example/xiaozhi-esp32/components/port_bsp/CMakeLists.txt b/01_Example/xiaozhi-esp32/components/port_bsp/CMakeLists.txt
+index d642181..2e5e632 100644
+--- a/01_Example/xiaozhi-esp32/components/port_bsp/CMakeLists.txt
++++ b/01_Example/xiaozhi-esp32/components/port_bsp/CMakeLists.txt
+@@ -13,7 +13,8 @@ idf_component_register(
+     "./src/fonts/font22CN.c"
+     "./src/fonts/font24.c"
+     "traverse_nvs.cpp"
+-    PRIV_REQUIRES
++    PRIV_REQUIRES
++    eh_agent
+     nvs_flash
+     esp_timer
+     codec_board
+diff --git a/01_Example/xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp b/01_Example/xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp
+index d55288e..2caf6a8 100644
+--- a/01_Example/xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp
++++ b/01_Example/xiaozhi-esp32/components/port_bsp/traverse_nvs.cpp
+@@ -5,6 +5,7 @@
+ #include <string.h>
+
+ #include "traverse_nvs.h"
++#include "eh_agent.h"
+
+ TraverseNvs::TraverseNvs() {
+ }
+@@ -167,12 +168,19 @@ void TraverseNvs::parse_sta_pswd_blob(const uint8_t *blob_data, size_t blob_len,
+
+     out_password[pswd_len] = '\0';
+
+-    ESP_LOGI(TAG, "Parsing to password: %s (length: %zu)", out_password, pswd_len);
+ }
+
+ wifi_credential_t TraverseNvs::Get_WifiCredentialFromNVS(void) {
+-    wifi_credential_t cred = {0};
+-    cred.is_valid          = false;
++    wifi_credential_t cred = {};
++    eh_wifi_config_t saved = {};
++    if (eh_wifi_list(&saved, 1) > 0 && saved.ssid[0] != '\0') {
++        memcpy(cred.ssid, saved.ssid, sizeof(cred.ssid));
++        memcpy(cred.password, saved.password, sizeof(cred.password));
++        cred.is_valid = true;
++        memset(&saved, 0, sizeof(saved));
++        return cred;
++    }
++
+
+     nvs_handle_t handle;
+     esp_err_t    err = nvs_open("nvs.net80211", NVS_READONLY, &handle);
+diff --git a/01_Example/xiaozhi-esp32/main/CMakeLists.txt b/01_Example/xiaozhi-esp32/main/CMakeLists.txt
+index 30e6206..7d28e60 100644
+--- a/01_Example/xiaozhi-esp32/main/CMakeLists.txt
++++ b/01_Example/xiaozhi-esp32/main/CMakeLists.txt
+@@ -629,12 +629,12 @@ target_compile_definitions(${COMPONENT_LIB}
+ # Add generation rules
+ add_custom_command(
+     OUTPUT ${LANG_HEADER}
+-    COMMAND python ${PROJECT_DIR}/scripts/gen_lang.py
++    COMMAND python ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/gen_lang.py
+             --language "${LANG_DIR}"
+             --output "${LANG_HEADER}"
+     DEPENDS
+         ${LANG_JSON}
+-        ${PROJECT_DIR}/scripts/gen_lang.py
++        ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/gen_lang.py
+     COMMENT "Generating ${LANG_DIR} language config"
+ )
+
+@@ -642,6 +642,7 @@ add_custom_command(
+ add_custom_target(lang_header ALL
+     DEPENDS ${LANG_HEADER}
+ )
++add_dependencies(${COMPONENT_LIB} lang_header)
+
+ if(CONFIG_BOARD_TYPE_ESP_HI)
+ set(URL "https://github.com/espressif2022/image_player/raw/main/test_apps/test_8bit")
+diff --git a/01_Example/xiaozhi-esp32/main/application.cc b/01_Example/xiaozhi-esp32/main/application.cc
+index c36038b..b139252 100644
+--- a/01_Example/xiaozhi-esp32/main/application.cc
++++ b/01_Example/xiaozhi-esp32/main/application.cc
+@@ -165,14 +165,7 @@ void Application::CheckNewVersion(Ota& ota) {
+         retry_count = 0;
+         retry_delay = 10; // 重置重试延迟时间
+
+-        if (ota.HasNewVersion()) {
+-            if (UpgradeFirmware(ota)) {
+-                return; // This line will never be reached after reboot
+-            }
+-            // If upgrade failed, continue to normal operation (don't break, just fall through)
+-        }
+-
+-        // No new version, mark the current version as valid
++        // EspHub handles application updates. Keep the activation and server-config exchange.
+         ota.MarkCurrentVersionValid();
+         if (!ota.HasActivationCode() && !ota.HasActivationChallenge()) {
+             xEventGroupSetBits(event_group_, MAIN_EVENT_CHECK_NEW_VERSION_DONE);
+diff --git a/01_Example/xiaozhi-esp32/main/idf_component.yml b/01_Example/xiaozhi-esp32/main/idf_component.yml
+index 1fade6e..c42f053 100644
+--- a/01_Example/xiaozhi-esp32/main/idf_component.yml
++++ b/01_Example/xiaozhi-esp32/main/idf_component.yml
+@@ -13,7 +13,9 @@ dependencies:
+   espressif/esp_io_expander_tca9554: ==2.0.0
+   espressif/esp_lcd_panel_io_additions: ^1.0.1
+   78/esp_lcd_nv3023: ~1.0.0
+-  78/esp-wifi-connect: ~2.5.2
++  78/esp-wifi-connect:
++    version: "2.5.2"
++    override_path: ${EH_PHOTOPAINTER_WIFI_SOURCE}
+   78/esp-opus-encoder: ~2.4.1
+   78/esp-ml307: ~3.3.5
+   78/xiaozhi-fonts: ~1.5.2
+diff --git a/01_Example/xiaozhi-esp32/main/main.cc b/01_Example/xiaozhi-esp32/main/main.cc
+index 284a085..407a6c7 100644
+--- a/01_Example/xiaozhi-esp32/main/main.cc
++++ b/01_Example/xiaozhi-esp32/main/main.cc
+@@ -14,20 +14,10 @@
+
+ #define TAG "main"
+
+-extern "C" void app_main(void) {
+-    // Initialize the default event loop
+-    ESP_ERROR_CHECK(esp_event_loop_create_default());
+-
+-    // Initialize NVS flash for WiFi configuration
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_LOGE(TAG, "Erasing NVS flash to fix corruption");
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(ret);
++extern "C" void photopainter_main(void) {
++    // EspHub has already initialized NVS and the default event loop.
+     nvs_handle_t my_handle;
+-    ret = nvs_open("PhotoPainter", NVS_READWRITE, &my_handle);
++    esp_err_t ret = nvs_open("PhotoPainter", NVS_READWRITE, &my_handle);
+     ESP_ERROR_CHECK(ret);
+     uint8_t read_value = 0;
+     ret                = nvs_get_u8(my_handle, "NetworkMode", &read_value);
+diff --git a/01_Example/xiaozhi-esp32/main/mcp_server.cc b/01_Example/xiaozhi-esp32/main/mcp_server.cc
+index 5b12e43..d3091a9 100644
+--- a/01_Example/xiaozhi-esp32/main/mcp_server.cc
++++ b/01_Example/xiaozhi-esp32/main/mcp_server.cc
+@@ -148,28 +148,6 @@ void McpServer::AddUserOnlyTools() {
+             return true;
+         });
+
+-    // Firmware upgrade
+-    AddUserOnlyTool("self.upgrade_firmware", "Upgrade firmware from a specific URL. This will download and install the firmware, then reboot the device.",
+-        PropertyList({
+-            Property("url", kPropertyTypeString, "The URL of the firmware binary file to download and install")
+-        }),
+-        [this](const PropertyList& properties) -> ReturnValue {
+-            auto url = properties["url"].value<std::string>();
+-            ESP_LOGI(TAG, "User requested firmware upgrade from URL: %s", url.c_str());
+-
+-            auto& app = Application::GetInstance();
+-            app.Schedule([url, &app]() {
+-                auto ota = std::make_unique<Ota>();
+-
+-                bool success = app.UpgradeFirmware(*ota, url);
+-                if (!success) {
+-                    ESP_LOGE(TAG, "Firmware upgrade failed");
+-                }
+-            });
+-
+-            return true;
+-        });
+-
+     // Display control
+ #ifdef HAVE_LVGL
+     auto display = dynamic_cast<LvglDisplay*>(Board::GetInstance().GetDisplay());
