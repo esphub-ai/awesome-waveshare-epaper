@@ -8,5 +8,17 @@
   "tags": [
     "factory"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-RLCD-4.2/tree/53d236e9e34da88e90733a863b818aad2f7ced87/examples/factory"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-RLCD-4.2/tree/53d236e9e34da88e90733a863b818aad2f7ced87/examples/factory",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/audio.png"
+    },
+    {
+      "file": "images/mascot.png"
+    }
+  ]
 }
