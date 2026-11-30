@@ -60,3 +60,17 @@
 +++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/port_bsp/CMakeLists.txt
 @@ -17,0 +18 @@
 +    eh_agent
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/CMakeLists.txt
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/main/CMakeLists.txt
+@@ -620,0 +621 @@
++                    PRIV_REQUIRES eh_agent
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/user_app_bsp/mode_src/Network_mode.cpp
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/user_app_bsp/mode_src/Network_mode.cpp
+@@ -73 +73 @@
+-                    memcpy(epd_Image, img_buf, IMG_PIXELS);
++                    memcpy(epd_Image, img_buf, IMG_BYTES);
+--- a/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/user_app_bsp/mode_src/xiaozhi_mode.cpp
++++ b/example/ESP-IDF-5.5.1/06_xiaozhi-esp32/components/user_app_bsp/mode_src/xiaozhi_mode.cpp
+@@ -279 +279 @@
+-        ESP_LOGI("ai_model", "model:%s,key:%s,url:%s", AIconfig->model,AIconfig->key,AIconfig->url);
++        ESP_LOGI("ai_model", "model:%s", AIconfig->model);
