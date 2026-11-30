@@ -1,0 +1,5 @@
+dependencies:
+  waveshare_rlcd_factory:
+    path: "${EH_PROJECT_DIR}/waveshare_rlcd_factory"
+  lvgl/lvgl: "8.4.0"
+  espressif/esp_codec_dev: "~1.4.0"
