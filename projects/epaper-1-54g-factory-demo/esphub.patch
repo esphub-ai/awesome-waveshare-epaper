@@ -1,0 +1,144 @@
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/main/main.cc
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/main.cc
+@@ -17,12 +17,2 @@
+-extern "C" void app_main(void) {
+-    // Initialize the default event loop
+-    ESP_ERROR_CHECK(esp_event_loop_create_default());
+-
+-    // Initialize NVS flash for WiFi configuration
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_LOGE(TAG, "Erasing NVS flash to fix corruption");
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(ret);
++extern "C" void waveshare_factory_main(void) {
++    esp_err_t ret;
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/main/CMakeLists.txt
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/CMakeLists.txt
+@@ -615,0 +616 @@
++                    PRIV_REQUIRES eh_agent esp_psram
+@@ -632 +633 @@
+-    COMMAND python ${PROJECT_DIR}/scripts/gen_lang.py
++    COMMAND python ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/gen_lang.py
+@@ -637 +638 @@
+-        ${PROJECT_DIR}/scripts/gen_lang.py
++        ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/gen_lang.py
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/main/idf_component.yml
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/idf_component.yml
+@@ -16 +16,3 @@
+-  78/esp-wifi-connect: ~2.5.2
++  78/esp-wifi-connect:
++    version: "2.5.2"
++    override_path: ${EH_XIAOZHI_WIFI_SOURCE}
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/main/ota.h
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/ota.h
+@@ -18 +18 @@
+-    bool HasNewVersion() { return has_new_version_; }
++    bool HasNewVersion() { return false; }
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/main/ota.cc
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/ota.cc
+@@ -373 +373 @@
+-    return Upgrade(firmware_url_);
++    return false;
+@@ -378 +378 @@
+-    return Upgrade(url);
++    return false;
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/main/assets.cc
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/assets.cc
+@@ -8,0 +9,2 @@
++#include <esp_heap_caps.h>
++#include "miniz.h"
+@@ -35,0 +38 @@
++    heap_caps_free(inflated_assets_);
+@@ -60,14 +63,25 @@
+-    int free_pages = spi_flash_mmap_get_free_pages(SPI_FLASH_MMAP_DATA);
+-    uint32_t storage_size = free_pages * 64 * 1024;
+-    ESP_LOGI(TAG, "The storage free size is %ld KB", storage_size / 1024);
+-    ESP_LOGI(TAG, "The partition size is %ld KB", partition_->size / 1024);
+-    if (storage_size < partition_->size) {
+-        ESP_LOGE(TAG, "The free size %ld KB is less than assets partition required %ld KB", storage_size / 1024, partition_->size / 1024);
+-        return false;
+-    }
+-
+-    esp_err_t err = esp_partition_mmap(partition_, 0, partition_->size, ESP_PARTITION_MMAP_DATA, (const void**)&mmap_root_, &mmap_handle_);
+-    if (err != ESP_OK) {
+-        ESP_LOGE(TAG, "Failed to mmap assets partition: %s", esp_err_to_name(err));
+-        return false;
+-    }
++    constexpr size_t header_size = 2 * sizeof(uint32_t);
++    uint32_t sizes[2];
++    if (esp_partition_read(partition_, 0, sizes, sizeof(sizes)) != ESP_OK ||
++            sizes[0] < 12 || sizes[0] > 3 * 1024 * 1024 || sizes[1] == 0 ||
++            sizes[1] > partition_->size - header_size) {
++        ESP_LOGE(TAG, "Invalid packed assets header");
++        return false;
++    }
++    const void *packed = nullptr;
++    esp_partition_mmap_handle_t handle;
++    if (esp_partition_mmap(partition_, header_size, sizes[1], ESP_PARTITION_MMAP_DATA,
++            &packed, &handle) != ESP_OK) {
++        return false;
++    }
++    inflated_assets_ = static_cast<char *>(heap_caps_malloc(sizes[0], MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
++    const bool unpacked = inflated_assets_ && tinfl_decompress_mem_to_mem(
++        inflated_assets_, sizes[0], packed, sizes[1], TINFL_FLAG_PARSE_ZLIB_HEADER) == sizes[0];
++    esp_partition_munmap(handle);
++    if (!unpacked) {
++        heap_caps_free(inflated_assets_);
++        inflated_assets_ = nullptr;
++        ESP_LOGE(TAG, "Could not decompress XiaoZhi assets");
++        return false;
++    }
++    mmap_root_ = inflated_assets_;
+@@ -81 +95 @@
+-    if (stored_len > partition_->size - 12) {
++    if (stored_len > sizes[0] - 12 || stored_files > stored_len / sizeof(mmap_assets_table)) {
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/main/assets.h
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/assets.h
+@@ -57,0 +58 @@
++    char* inflated_assets_ = nullptr;
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/main/application.cc
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/application.cc
+@@ -88,37 +88,3 @@
+-    Settings settings("assets", true);
+-    // Check if there is a new assets need to be downloaded
+-    std::string download_url = settings.GetString("download_url");
+-    if (!download_url.empty()) {
+-        settings.EraseKey("download_url");
+-    }
+-    if (download_url.empty() && !assets->checksum_valid()) {
+-        download_url = assets->default_assets_url();
+-    }
+-
+-    if (!download_url.empty()) {
+-        char message[256];
+-        snprintf(message, sizeof(message), Lang::Strings::FOUND_NEW_ASSETS, download_url.c_str());
+-        Alert(Lang::Strings::LOADING_ASSETS, message, "cloud_arrow_down", Lang::Sounds::OGG_UPGRADE);
+-        
+-        // Wait for the audio service to be idle for 3 seconds
+-        vTaskDelay(pdMS_TO_TICKS(3000));
+-        SetDeviceState(kDeviceStateUpgrading);
+-        board.SetPowerSaveMode(false);
+-        display->SetChatMessage("system", Lang::Strings::PLEASE_WAIT);
+-
+-        bool success = assets->Download(download_url, [display](int progress, size_t speed) -> void {
+-            std::thread([display, progress, speed]() {
+-                char buffer[32];
+-                snprintf(buffer, sizeof(buffer), "%d%% %uKB/s", progress, speed / 1024);
+-                display->SetChatMessage("system", buffer);
+-            }).detach();
+-        });
+-
+-        board.SetPowerSaveMode(true);
+-        vTaskDelay(pdMS_TO_TICKS(1000));
+-
+-        if (!success) {
+-            Alert(Lang::Strings::ERROR, Lang::Strings::DOWNLOAD_ASSETS_FAILED, "circle_xmark", Lang::Sounds::OGG_EXCLAMATION);
+-            vTaskDelay(pdMS_TO_TICKS(2000));
+-            return;
+-        }
++    if (!assets->checksum_valid()) {
++        ESP_LOGE(TAG, "Invalid local XiaoZhi assets");
++        return;

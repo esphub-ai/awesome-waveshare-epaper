@@ -52,6 +52,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
   const expectedSlugs = [
     "blink",
+    "epaper-1-54g-factory-demo",
     "epaper-1-54-v2-factory-demo",
     "rlcd-4-2-factory-demo",
   ];
@@ -69,7 +70,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 3);
+  assert.equal(totalTargets, 4);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
