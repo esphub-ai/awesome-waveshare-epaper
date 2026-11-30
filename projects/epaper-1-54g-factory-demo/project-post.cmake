@@ -1,9 +1,9 @@
 idf_component_get_property(main_library main COMPONENT_LIB)
 target_sources(${main_library} PRIVATE
-    "${EH_PROJECT_DIR}/main.cpp" "${miniz_SOURCE_DIR}/miniz_tinfl.c")
+    "${EH_PROJECT_DIR}/main.cpp" "${EH_PROJECT_DIR}/packed-assets.cpp" "${miniz_SOURCE_DIR}/miniz_tinfl.c")
 file(WRITE "${CMAKE_BINARY_DIR}/miniz_export.h" "#define MINIZ_EXPORT
 ")
-target_include_directories(${main_library} PRIVATE "${miniz_SOURCE_DIR}" "${CMAKE_BINARY_DIR}")
+target_include_directories(${main_library} PRIVATE "${EH_PROJECT_DIR}" "${miniz_SOURCE_DIR}" "${CMAKE_BINARY_DIR}")
 target_compile_definitions(${main_library} PRIVATE
     MINIZ_NO_ARCHIVE_APIS MINIZ_NO_ZLIB_APIS MINIZ_NO_DEFLATE_APIS)
 file(DOWNLOAD
