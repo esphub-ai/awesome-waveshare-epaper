@@ -1,0 +1,7 @@
+{
+  "app_slot_size": 9699328,
+  "partitions": [
+    {"label": "fonts", "type": "data", "subtype": "0x40", "size": 4718592, "image": true},
+    {"label": "storage", "type": "data", "subtype": "spiffs", "size": 131072, "image": true}
+  ]
+}

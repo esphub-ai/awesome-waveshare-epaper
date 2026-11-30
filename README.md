@@ -19,6 +19,7 @@ EspHub projects and firmware examples for the **Waveshare ESP32-S3 e-Paper and R
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
 | `blink` | ESP32-S3-PhotoPainter Blink | `waveshare/esp32-s3-photopainter` | `2f98e9be-5e72-4c82-bb1f-e6e97f670822` |
+| `epaper-3-97-factory-demo` | Waveshare 3.97″ ePaper Factory Demo | `waveshare/esp32-s3-epaper-3-97` | `7680605b-de2f-4548-b78f-8f4753325dc6` |
 
 ## Local Validation & Build
 
