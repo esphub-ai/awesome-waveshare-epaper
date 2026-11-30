@@ -1,9 +1,0 @@
-{
-  "id": "8272c695-f8c2-4e74-8c90-5c92056f8f91",
-  "name": "ESP32-S3-ePaper-13.3E6 Color Bars",
-  "description": "Refresh the dual-controller 13.3-inch e-paper once with six color bars and put the panel to sleep.",
-  "boards": [
-    "waveshare/esp32-s3-epaper-13-3e6"
-  ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-13.3E6/blob/f8e9456bd1ca520f638786142fc17a74154f4e05/example/Arduino-3.2.0/examples/03_E-Paper_Example/03_E-Paper_Example.ino"
-}

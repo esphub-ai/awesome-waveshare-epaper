@@ -1,9 +1,0 @@
-{
-  "id": "4374d0b3-2272-4868-81ef-ed3a96d19718",
-  "name": "ESP32-S3-ePaper-1.54 V2 RTC Clock",
-  "description": "Read the onboard PCF85063 clock on SDA GPIO47 and SCL GPIO48. Log its hours, minutes and seconds without setting the clock.",
-  "boards": [
-    "waveshare/esp32-s3-epaper-1-54-v2"
-  ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-1.54/blob/2f287c01d763e44b4307c48af95044acee5c891e/02_Example/Arduino/02_I2C_PCF85063/02_I2C_PCF85063.ino"
-}
