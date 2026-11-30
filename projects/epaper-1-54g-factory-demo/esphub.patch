@@ -126,3 +126,14 @@
 +++ b/Example/XiaoZhi/01_xiaozhi-esp32/components/epaper_src/GUI_BMPfile.c
 @@ -456,0 +457 @@
 +    heap_caps_free(Image);
+--- a/Example/XiaoZhi/01_xiaozhi-esp32/components/user_app_bsp/mode_src/Network_mode.cpp
++++ b/Example/XiaoZhi/01_xiaozhi-esp32/components/user_app_bsp/mode_src/Network_mode.cpp
+@@ -30 +30,3 @@
+-    epd_blackImage = (uint8_t *) heap_caps_malloc(Imagesize * sizeof(uint8_t), MALLOC_CAP_SPIRAM);
++    if (!epd_blackImage) {
++        epd_blackImage = (uint8_t *) heap_caps_malloc(Imagesize * sizeof(uint8_t), MALLOC_CAP_SPIRAM);
++    }
+@@ -274,0 +277 @@
++    get_wakeup_gpio();
+@@ -278 +280,0 @@
+-    get_wakeup_gpio(); 
