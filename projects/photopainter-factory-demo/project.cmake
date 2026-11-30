@@ -12,6 +12,7 @@ FetchContent_Declare(photopainter_wifi
     URL_HASH SHA256=a0f3cbf3aa64600c6c0c4d394825441c7fa7b0ef441d8dbfdcdfeef7af2bfe42
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     DOWNLOAD_NAME esp-wifi-connect.zip
+    SOURCE_DIR "${CMAKE_BINARY_DIR}/_deps/78__esp-wifi-connect"
     SOURCE_SUBDIR unused
     PATCH_COMMAND git apply --no-index --ignore-space-change --whitespace=nowarn "${EH_PROJECT_DIR}/wifi.patch")
 FetchContent_MakeAvailable(photopainter_wifi)
