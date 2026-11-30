@@ -52,11 +52,6 @@ test("repository passes full manifest and entrypoint validation", async () => {
   assert.match(sdk.tag, /^v\d+\.\d+\.\d+/);
   const expectedSlugs = [
     "blink",
-    "epaper-color-bars",
-    "epaper-pattern",
-    "reflective-display",
-    "rgb-blink",
-    "rtc-clock",
   ];
   assert.equal(projects.length, expectedSlugs.length);
   const slugs = projects.map((p) => p.slug);
@@ -72,7 +67,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 7);
+  assert.equal(totalTargets, 1);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
@@ -88,13 +83,13 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   const { projects } = await validateRepo();
   const all = projects.map((p) => ({ slug: p.slug, boards: p.boards }));
   const sha = "a".repeat(40);
-  const sample = all.find((p) => p.slug === "reflective-display");
+  const sample = all.find((p) => p.slug === "blink");
   assert.ok(sample);
 
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
   assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 7);
+  assert.equal(initial.buildTargets.length, 1);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -127,17 +122,17 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 7);
+  assert.equal(sharedEdit.buildTargets.length, 1);
 
   const boardFiltered = planBuilds({
     allProjects: all,
     eventName: "workflow_dispatch",
-    manualBoard: "waveshare/esp32-s3-rlcd-4-2",
+    manualBoard: "waveshare/esp32-s3-photopainter",
     sha,
   });
   assert.ok(boardFiltered.buildTargets.length >= 1);
   for (const t of boardFiltered.buildTargets) {
-    assert.ok(t.endsWith(`:${"waveshare/esp32-s3-rlcd-4-2"}`));
+    assert.ok(t.endsWith(`:${"waveshare/esp32-s3-photopainter"}`));
   }
 
   const tagged = planBuilds({
@@ -149,7 +144,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
     sha,
   });
   assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 7);
+  assert.equal(tagged.buildTargets.length, 1);
   assert.equal(tagged.publish, true);
 });
 
@@ -178,7 +173,7 @@ test("parseAppImageHeader and validateReleaseBuild verify binary integrity", () 
 
   const descriptor = {
     project_id: randomUUID(),
-    board_id: "waveshare/esp32-s3-rlcd-4-2",
+    board_id: "waveshare/esp32-s3-photopainter",
     soc: "esp32s3",
     version: "abcdef123456",
     sdk_version: "8.2.0",
@@ -348,7 +343,7 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
       JSON.stringify({
         project_slug: "rgb-blink",
         project_id: projectId,
-        board_id: "waveshare/esp32-s3-rlcd-4-2",
+        board_id: "waveshare/esp32-s3-photopainter",
         soc: "esp32s3",
         version: "0.1.0",
         sdk_version: "8.2.0",
@@ -379,7 +374,7 @@ test("syncProjectMetadata and publishReleaseDir exercise EspHub /v1 publish flow
     await writeFile(join(tmpRepo, "projects", "demo", "main.cpp"), "void app_main() {}\n");
     await writeFile(
       join(tmpRepo, "projects", "demo", "project.json"),
-      JSON.stringify({ name: "Demo", description: "Test", boards: ["waveshare/esp32-s3-rlcd-4-2"] }),
+      JSON.stringify({ name: "Demo", description: "Test", boards: ["waveshare/esp32-s3-photopainter"] }),
     );
     const created = await registerMissingProjects({
       root: tmpRepo,
