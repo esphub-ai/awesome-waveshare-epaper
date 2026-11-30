@@ -54,6 +54,9 @@ test("repository passes full manifest and entrypoint validation", async () => {
     "blink",
     "epaper-1-54-v2-factory-demo",
     "epaper-1-54g-factory-demo",
+    "epaper-13-3e6-factory-demo",
+    "epaper-3-97-factory-demo",
+    "photopainter-factory-demo",
     "rlcd-4-2-factory-demo",
     "touch-rlcd-4-2b-factory-demo",
   ];
@@ -71,7 +74,7 @@ test("repository passes full manifest and entrypoint validation", async () => {
     }
     assert.equal(p.repo_path, `projects/${p.slug}`);
   }
-  assert.equal(totalTargets, 5);
+  assert.equal(totalTargets, 8);
 });
 
 test("detectImageContentType checks magic headers and extensions", () => {
