@@ -4,6 +4,7 @@ FetchContent_Declare(waveshare_factory
     URL_HASH SHA256=b348e29fbd27914390c5dd5793bee6c54e3c7976927e9afb5455c6cda42f36c8
     PATCH_COMMAND git apply --no-index --unidiff-zero "${EH_PROJECT_DIR}/esphub.patch")
 FetchContent_Declare(xiaozhi_wifi
+    SOURCE_DIR "${CMAKE_BINARY_DIR}/_deps/78__esp-wifi-connect"
     URL "https://components.espressif.com/api/downloads/?object_type=component&object_id=8d3ee27f-0a2a-41fc-b0b7-a93b339552e3"
     URL_HASH SHA256=a0f3cbf3aa64600c6c0c4d394825441c7fa7b0ef441d8dbfdcdfeef7af2bfe42
     PATCH_COMMAND git apply --no-index --whitespace=nowarn "${EH_PROJECT_DIR}/wifi.patch")
