@@ -17,8 +17,6 @@
 +    esp_err_t ret;
 --- a/Example/XiaoZhi/01_xiaozhi-esp32/main/CMakeLists.txt
 +++ b/Example/XiaoZhi/01_xiaozhi-esp32/main/CMakeLists.txt
-@@ -615,0 +616 @@
-+                    PRIV_REQUIRES eh_agent esp_psram
 @@ -632 +633 @@
 -    COMMAND python ${PROJECT_DIR}/scripts/gen_lang.py
 +    COMMAND python ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/gen_lang.py
