@@ -2,7 +2,23 @@
   "id": "52b15176-ae79-4f66-85b0-c5d8d0370899",
   "name": "Waveshare ESP32-S3 PhotoPainter Factory Demo",
   "description": "Waveshare PhotoPainter factory firmware with an SD card photo slideshow, local browser uploads and XiaoZhi voice assistant mode on its six-color ePaper panel.",
-  "boards": ["waveshare/esp32-s3-photopainter"],
+  "boards": [
+    "waveshare/esp32-s3-photopainter"
+  ],
   "upstream": "https://github.com/waveshareteam/ESP32-S3-PhotoPainter/tree/08e9883be03674ac78965ac3ee614bc80014cb23/01_Example/xiaozhi-esp32",
-  "tags": ["factory"]
+  "tags": [
+    "factory"
+  ],
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/network-photo.png"
+    },
+    {
+      "file": "images/xiaozhi-local-photo.png"
+    }
+  ]
 }

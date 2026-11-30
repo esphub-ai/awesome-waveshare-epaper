@@ -62,6 +62,21 @@ index d55288e..2caf6a8 100644
 
      nvs_handle_t handle;
      esp_err_t    err = nvs_open("nvs.net80211", NVS_READONLY, &handle);
+diff --git a/01_Example/xiaozhi-esp32/components/user_app_bsp/mode_src/xiaozhi_mode.cpp b/01_Example/xiaozhi-esp32/components/user_app_bsp/mode_src/xiaozhi_mode.cpp
+index 3f6cd34..b034010 100644
+--- a/01_Example/xiaozhi-esp32/components/user_app_bsp/mode_src/xiaozhi_mode.cpp
++++ b/01_Example/xiaozhi-esp32/components/user_app_bsp/mode_src/xiaozhi_mode.cpp
+@@ -271,9 +271,7 @@ void User_xiaozhi_app_init(void)                        // Initialization in the
+     ListHost = SDPort->SDPort_GetListHost();
+     AiModel = new BaseAIModel(SDPort,decdither,800,480);
+     BaseAIModelConfig_t* AIconfig = AiModel->BaseAIModel_SdcardReadAIModelConfig();
+-    if (AIconfig != NULL) {                             //Obtain key, url, model
+-        ESP_LOGI("ai_model", "model:%s,key:%s,url:%s", AIconfig->model,AIconfig->key,AIconfig->url);
+-    } else {
++    if (AIconfig == NULL) {
+         return;
+     }
+     AiModel->BaseAIModel_AIModelInit(AIconfig->model,AIconfig->url,AIconfig->key);
 diff --git a/01_Example/xiaozhi-esp32/main/CMakeLists.txt b/01_Example/xiaozhi-esp32/main/CMakeLists.txt
 index 30e6206..7d28e60 100644
 --- a/01_Example/xiaozhi-esp32/main/CMakeLists.txt
