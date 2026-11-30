@@ -32,3 +32,16 @@ npm run validate
 npm test
 python3 scripts/build.py --all --out dist
 ```
+
+## Return to EspHub Bootloader
+
+Hold the listed button while powering on the board. Keep it pressed until the application samples it at startup.
+
+| Board | Button |
+|---|---|
+| `waveshare/esp32-s3-epaper-3-97` | Rotary PRESS / Function |
+| `waveshare/esp32-s3-photopainter` | KEY |
+| `waveshare/esp32-s3-rlcd-4-2` | KEY |
+| `waveshare/esp32-s3-touch-rlcd-4-2b` | USER KEY |
+
+For an in-app **Return to EspHub Bootloader** action, include `eh_agent.h` and call `eh_enter_bootloader()` after `eh_agent_start()` succeeds. The device restarts on success. If the call returns an error, report it in the application.
