@@ -8,5 +8,20 @@
   "tags": [
     "factory"
   ],
-  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-RLCD-4.2B/tree/5bcf7dbb50d2325e35572bc71cc2e05e6cf13e0d/examples/factory"
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-Touch-RLCD-4.2B/tree/5bcf7dbb50d2325e35572bc71cc2e05e6cf13e0d/examples/factory",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/drawing.png"
+    },
+    {
+      "file": "images/wifi-scan.png"
+    },
+    {
+      "file": "images/network-setup.png"
+    }
+  ]
 }
