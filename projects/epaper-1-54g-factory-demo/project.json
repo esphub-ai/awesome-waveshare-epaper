@@ -1,0 +1,30 @@
+{
+  "id": "a190f041-7963-482f-a9a8-9d6eff9a265b",
+  "name": "Waveshare 1.54G ePaper XiaoZhi Factory Demo",
+  "description": "Waveshare’s four-color ePaper factory firmware with photos, network mode and XiaoZhi.",
+  "boards": [
+    "waveshare/esp32-s3-epaper-1-54g"
+  ],
+  "tags": [
+    "factory"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-ePaper-1.54G/tree/55eb1278f482c0cfd1e0cba5611a4132022eea48/Example/XiaoZhi/01_xiaozhi-esp32",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/basic-slideshow.png"
+    },
+    {
+      "file": "images/network-setup.png"
+    },
+    {
+      "file": "images/network-upload.png"
+    },
+    {
+      "file": "images/xiaozhi-photo.png"
+    }
+  ]
+}

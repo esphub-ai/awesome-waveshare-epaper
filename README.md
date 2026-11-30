@@ -25,6 +25,7 @@ EspHub projects and firmware examples for the **Waveshare ESP32-S3 e-Paper and R
 | `photopainter-factory-demo` | Waveshare ESP32-S3 PhotoPainter Factory Demo | `waveshare/esp32-s3-photopainter` | `52b15176-ae79-4f66-85b0-c5d8d0370899` |
 | `epaper-13-3e6-factory-demo` | Waveshare 13.3E6 ePaper XiaoZhi Factory Demo | `waveshare/esp32-s3-epaper-13-3e6` | `c0497ebc-2efa-4431-8b2c-2455ab280e7d` |
 | `epaper-3-97-factory-demo` | Waveshare 3.97″ ePaper Factory Demo | `waveshare/esp32-s3-epaper-3-97` | `7680605b-de2f-4548-b78f-8f4753325dc6` |
+| `epaper-1-54g-factory-demo` | Waveshare 1.54G ePaper XiaoZhi Factory Demo | `waveshare/esp32-s3-epaper-1-54g` | `a190f041-7963-482f-a9a8-9d6eff9a265b` |
 
 ## Local Validation & Build
 
