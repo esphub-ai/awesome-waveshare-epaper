@@ -8,3 +8,23 @@
 @@ -5 +5 @@
 -  lvgl/lvgl: ^9.3.0
 +  lvgl/lvgl: "==9.3.0"
+--- a/02_Example/ESP-IDF/V2/11_FactoryProgram/components/externlib/ui/CMakeLists.txt
++++ b/02_Example/ESP-IDF/V2/11_FactoryProgram/components/externlib/ui/CMakeLists.txt
+@@ -4 +4 @@
+-  REQUIRES lvgl ui_res
++  REQUIRES lvgl__lvgl ui_res
+--- a/02_Example/ESP-IDF/V2/11_FactoryProgram/components/externlib/ui_res/CMakeLists.txt
++++ b/02_Example/ESP-IDF/V2/11_FactoryProgram/components/externlib/ui_res/CMakeLists.txt
+@@ -11 +11 @@
+-    lvgl
++    lvgl__lvgl
+--- a/02_Example/ESP-IDF/V2/11_FactoryProgram/components/externlib/codec_board/CMakeLists.txt
++++ b/02_Example/ESP-IDF/V2/11_FactoryProgram/components/externlib/codec_board/CMakeLists.txt
+@@ -2 +2 @@
+-set(COMPONENT_PRIV_REQUIRE driver esp_codec_dev fatfs esp_lcd)
++set(COMPONENT_PRIV_REQUIRE driver espressif__esp_codec_dev fatfs esp_lcd)
+--- a/02_Example/ESP-IDF/V2/11_FactoryProgram/components/port_bsp/CMakeLists.txt
++++ b/02_Example/ESP-IDF/V2/11_FactoryProgram/components/port_bsp/CMakeLists.txt
+@@ -15 +15 @@
+-    lvgl
++    lvgl__lvgl
