@@ -1,7 +1,7 @@
 {
   "id": "c0497ebc-2efa-4431-8b2c-2455ab280e7d",
   "name": "Waveshare 13.3E6 ePaper XiaoZhi Factory Demo",
-  "description": "Waveshare’s six-color ePaper factory firmware with photo, network and XiaoZhi modes.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-ePaper-13.3E6 (commit f8e9456b) for Waveshare ESP32-S3-ePaper-13.3E6. Waveshare’s six-color ePaper factory firmware with photo, network and XiaoZhi modes.",
   "boards": [
     "waveshare/esp32-s3-epaper-13-3e6"
   ],

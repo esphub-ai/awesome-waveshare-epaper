@@ -1,7 +1,7 @@
 {
   "id": "d527e3e8-07d8-49f2-aa54-22d253695340",
   "name": "Waveshare 1.54″ V2 ePaper Factory Demo",
-  "description": "Waveshare’s native ePaper factory test for touch, RTC, temperature, battery, microSD and audio.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-ePaper-1.54 (commit 2f287c01) for Waveshare ESP32-S3-ePaper-1.54 V2. Waveshare’s native ePaper factory test for touch, RTC, temperature, battery, microSD and audio.",
   "boards": [
     "waveshare/esp32-s3-epaper-1-54-v2"
   ],

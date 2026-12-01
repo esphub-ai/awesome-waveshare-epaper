@@ -1,7 +1,7 @@
 {
   "id": "2f98e9be-5e72-4c82-bb1f-e6e97f670822",
   "name": "ESP32-S3-PhotoPainter Blink",
-  "description": "Blink the onboard user LED on GPIO45 every half second.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-PhotoPainter based on espressif/esp-idf blink example (commit f5c3654a). Blink the onboard user LED on GPIO45 every half second.",
   "boards": [
     "waveshare/esp32-s3-photopainter"
   ],
