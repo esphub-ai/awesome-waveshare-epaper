@@ -26,7 +26,7 @@ EspHub projects and firmware examples for the **Waveshare ESP32-S3 e-Paper and R
 | `epaper-13-3e6-factory-demo` | Waveshare 13.3E6 ePaper XiaoZhi Factory Demo | `waveshare/esp32-s3-epaper-13-3e6` | `c0497ebc-2efa-4431-8b2c-2455ab280e7d` |
 | `epaper-3-97-factory-demo` | Waveshare 3.97″ ePaper Factory Demo | `waveshare/esp32-s3-epaper-3-97` | `7680605b-de2f-4548-b78f-8f4753325dc6` |
 | `epaper-1-54g-factory-demo` | Waveshare 1.54G ePaper XiaoZhi Factory Demo | `waveshare/esp32-s3-epaper-1-54g` | `a190f041-7963-482f-a9a8-9d6eff9a265b` |
-| `xiaozhi` | Xiaozhi AI Voice Assistant for ePaper & RLCD | `waveshare/esp32-s3-epaper-3-97`, `waveshare/esp32-s3-rlcd-4-2`, `waveshare/esp32-s3-epaper-1-54-v2` | `00000000-0000-4000-8000-000000000001` |
+| `xiaozhi` | Xiaozhi AI Voice Assistant for ePaper & RLCD | `waveshare/esp32-s3-epaper-3-97`, `waveshare/esp32-s3-rlcd-4-2`, `waveshare/esp32-s3-epaper-1-54-v2` | `66809695-fe84-4340-9af9-f46df9608bdd` |
 
 ## Local Validation & Build
 
