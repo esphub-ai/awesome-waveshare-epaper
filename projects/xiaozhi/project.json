@@ -1,5 +1,5 @@
 {
-  "id": "66809695-fe84-4340-9af9-f46df9608bdd",
+  "id": "a75642a4-3cf4-4cd9-aace-cf740ed79418",
   "name": "Xiaozhi AI Voice Assistant for ePaper & RLCD",
   "description": "EspHub port of 78/xiaozhi-esp32 (commit 9f0dafb2) for Waveshare ESP32-S3-ePaper-3.97, ESP32-S3-RLCD-4.2, and ESP32-S3-ePaper-1.54 V2. Run the Xiaozhi AI voice assistant on monochrome e-Paper and reflective LCD panels (800x480, 400x300, and 200x200) with on-device WakeNet9 wake word, ES8311/ES7210 audio (with device-side AEC on RLCD 4.2), AXP2101/battery monitoring, and WebSocket/MQTT voice streaming. Requires binding the device to a Xiaozhi server account (xiaozhi.me).",
   "boards": [
@@ -24,5 +24,6 @@
     {
       "file": "images/state-audio-sim.png"
     }
-  ]
+  ],
+  "sync_metadata": false
 }
