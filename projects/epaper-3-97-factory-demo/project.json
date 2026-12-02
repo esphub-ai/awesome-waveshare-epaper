@@ -1,7 +1,7 @@
 {
   "id": "7680605b-de2f-4548-b78f-8f4753325dc6",
   "name": "Waveshare 3.97″ ePaper Factory Demo",
-  "description": "Waveshare’s native ePaper clock, alarm, weather, ebook reader, audio and file browser.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-ePaper-3.97 (commit b7275c24) for Waveshare ESP32-S3-ePaper-3.97. Waveshare’s native ePaper clock, alarm, weather, ebook reader, audio and file browser.",
   "boards": [
     "waveshare/esp32-s3-epaper-3-97"
   ],
